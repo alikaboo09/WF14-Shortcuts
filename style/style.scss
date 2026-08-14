@@ -1,0 +1,341 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+}
+
+body:before{
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+
+    background: url(../media/background.jpg) no-repeat center center fixed;
+    background-size: cover;
+    background-position: center;
+
+    filter: blur(5px) brightness(0.55); // strange white border
+    transform: scale(1.1); // gets rid of the border
+}
+
+#wrapper{
+    margin-top: 50px;
+    width: 90%;
+
+    header{
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+        h1{
+            font-weight: 700;
+        }
+
+        p.header-medium-text{
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        p.header-small-text{
+            font-size: 0.875rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        #header-search{
+            width: 600px;
+            
+            #header-input-wrapper{
+                width: 100%;
+                background-color: #1E1E28;
+                border: 2px solid #1E1E28;
+                transition: border-color 0.2s ease-in-out;
+
+                &:focus-within{
+                    border-color: #18D9CC;
+                }
+                //! NOTE THIS!!! VERY USEFUL FOR FOCUSING ON THE INPUT FIELD WHEN CLICKING OUTSIDE OF IT 
+
+                #header-input{
+                    display: block;
+                    width: 100%;
+                    background-color: transparent;
+                    border: none;
+                    outline: none;
+                    color: #fff;
+                    padding: 12px 14px;
+                    transition: all 0.3s ease-in-out;
+
+                    &:focus{
+                        outline: none;
+                    }
+
+                    &:focus #header-input-wrapper{
+                        border: 2px solid #18D9CC;
+                    }
+                }
+
+                #header-search-button, #header-search-button:focus{
+                    background-color: transparent;
+                    outline: none;
+                    border: none;
+
+                    svg{
+                        fill: rgba(255, 255, 255, 0.7);
+                    }
+                }
+            }
+            #header-category-row{
+                margin-top: 10px;
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+
+                .category-button{
+                    font-size: 0.875rem;
+                    font-weight: 500;
+                    background-color: #1E1E28;
+                    border: 2px solid #1E1E28;
+                    color: rgba(255, 255, 255, 0.7);
+                    padding: 8px 16px;
+                    border-radius: 20px;
+                    cursor: pointer;
+                    transition: all 0.3s ease-in-out;
+
+                    &:hover{
+                        border-color: #18D9CC;
+                        color: #fff;
+                    }
+
+                    &.active{
+                        background-color: #18D9CC;
+                        border-color: #18D9CC;
+                        color: #121216;
+                    }
+                }
+            }
+
+            #header-os-track{
+                margin-top: 10px;
+                width: 100%;
+                display: flex;
+                justify-content: flex-end; 
+                align-items: center;
+
+                .switch {
+                    --button-width: 40px;
+                    --button-height: 24px;
+                    --toggle-diameter: 18px;
+                    --button-toggle-offset: 3px;
+                    --toggle-shadow-offset: 5px;
+                    --toggle-wider: 26px;
+                    --color-grey: rgba(255, 255, 255, 0.2);
+                    --color-green: #18D9CC;
+                }
+
+                .slider {
+                    display: inline-block;
+                    width: var(--button-width);
+                    height: var(--button-height);
+                    background-color: var(--color-grey);
+                    border-radius: calc(var(--button-height) / 2);
+                    position: relative;
+                    transition: 0.3s all ease-in-out;
+                }
+
+                .slider::after {
+                    content: "";
+                    display: inline-block;
+                    width: var(--toggle-diameter);
+                    height: var(--toggle-diameter);
+                    background-color: #fff;
+                    border-radius: calc(var(--toggle-diameter) / 2);
+                    position: absolute;
+                    left: 0;
+                    top: var(--button-toggle-offset);
+                    transform: translateX(var(--button-toggle-offset));
+                    box-shadow: var(--toggle-shadow-offset) 0 calc(var(--toggle-shadow-offset) * 4) rgba(0, 0, 0, 0.1);
+                    transition: 0.3s all ease-in-out;
+                }
+
+                .switch input[type="checkbox"]:checked + .slider {
+                    background-color: var(--color-green);
+                }
+
+                .switch input[type="checkbox"]:checked + .slider::after {
+                    transform: translateX(calc(var(--button-width) - var(--toggle-diameter) - var(--button-toggle-offset)));
+                    box-shadow: calc(var(--toggle-shadow-offset) * -1) 0 calc(var(--toggle-shadow-offset) * 4) rgba(0, 0, 0, 0.1);
+                }
+
+                .switch input[type="checkbox"] {
+                    display: none;
+                }
+
+                .switch input[type="checkbox"]:active + .slider::after {
+                    width: var(--toggle-wider);
+                }
+
+                .switch input[type="checkbox"]:checked:active + .slider::after {
+                    transform: translateX(calc(var(--button-width) - var(--toggle-wider) - var(--button-toggle-offset)));
+                }
+
+                /* REPLACED TEXT SCSS FOR NEW AESTHETIC */
+                .os-indicator {
+                    font-size: 0.875rem;
+                    font-weight: 500;
+                    color: rgba(255, 255, 255, 0.3); /* Dimmed out when inactive */
+                    transition: color 0.3s ease;
+                    margin: 0;
+
+                    &.os-selected {
+                        color: #18D9CC; /* Lights up cyan when active */
+                    }
+                }
+            }
+        }
+    }
+
+    main{
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+        .shortcut-card{
+            color: #fff;
+            background-color: #1E1E28;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            min-height: 120px;
+            transition: border-color 0.2s ease-in-out;
+
+            &:hover{
+                border-color: rgba(255, 255, 255, 0.15);
+            }
+
+            h3{
+                font-size: 1rem;
+                font-weight: 600;
+                margin-bottom: 0;
+            }
+
+            svg{
+                width: 16px;
+                height: 16px;
+            }
+
+            .category-badge{
+                border-radius: 4px;
+                background-color: #18D9CC;
+                color: #121216;
+                font-size: 0.75rem;
+                font-weight: 600;
+            }
+
+            .shortcut-key{
+                kbd{
+                    display: inline-block;
+                    width: fit-content;
+                    white-space: nowrap;
+
+                    font-size: 0.875rem;
+                    padding: 6px 10px;
+                    border-radius: 6px;
+                    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+                }
+            }
+        }
+    }
+
+    footer{
+        p{
+            color: rgba(255, 255, 255, 0.7);
+        }
+    }
+}
+
+@media screen and (max-width: 1400px){
+    header{
+        h1{
+            font-size: 32px;
+        }
+
+        .header-medium-text{
+            font-size: 1rem;
+        }
+
+        .header-small-text{
+            font-size: 0.75rem;
+        }
+    }
+}
+
+@media screen and (max-width: 1170px){
+    #wrapper { 
+        header{
+            text-align: center;
+            width: 100% !important; 
+            padding: 0;
+
+            & > div.d-flex{
+                width: 100% !important;
+                flex-direction: column;
+                align-items: center;
+                gap: 20px; 
+            }
+
+            #header-search {
+                width: 100%; 
+                max-width: 100%; 
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                
+                #header-category-row {
+                    width: 100%; 
+                    float: none; 
+                    justify-content: flex-start; 
+                    flex-wrap: nowrap; 
+                    gap: 10px; 
+                    overflow-x: auto;
+                    overflow-y: hidden;
+                    padding-bottom: 4px; 
+                    
+                    scrollbar-width: none; 
+                    -ms-overflow-style: none; 
+                    &::-webkit-scrollbar {
+                        display: none; 
+                    }
+
+                    .category-button {
+                        flex-shrink: 0;
+                        white-space: nowrap;
+                    }
+                }
+
+                #header-os-track {
+                    width: 100%; 
+                    float: none; 
+                    justify-content: center;
+                    flex-wrap: nowrap;
+                    overflow: hidden; 
+                    margin-top: 15px; 
+                    
+                    .switch {
+                        flex-shrink: 0; 
+                    }
+
+                    .os-indicator {
+                        font-size: 0.75rem;
+                        white-space: nowrap;
+                    }
+                }
+            }
+        }
+    }
+}
